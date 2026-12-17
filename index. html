@@ -5,33 +5,29 @@
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
 <title>من البحر إليك</title>
 <style>
-body{margin:0;font-family:Arial;background:#0b6b5a;color:#222}
-header{background:#fff;text-align:center;padding:25px 15px}
-header h1{margin:0;color:#0b6b5a;font-size:32px}
-header p{margin:8px 0 0;color:#555}
-.wrap{max-width:900px;margin:20px auto;background:#fff;border-radius:16px;padding:18px}
-.box{border:1px solid #eee;border-radius:12px;padding:14px;margin-bottom:12px}
-.box h3{margin:0 0 6px;color:#0b6b5a}
-.box p{margin:0;color:#444}
-.info{text-align:center;margin-top:18px}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:12px 22px;border-radius:30px;text-decoration:none;font-weight:bold;font-size:18px}
+body{font-family:Arial;background:#f8f3e8;margin:0;text-align:center}
+header{background:#0a4d68;color:#fff;padding:30px}
+header h1{margin:0}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
+.card{background:#fff;border-radius:15px;width:280px;padding:15px}
+.price{color:#d97706;font-weight:bold;font-size:20px}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:15px 25px;border-radius:50px;text-decoration:none;font-size:20px;font-weight:bold;margin:20px}
+footer{background:#0a4d68;color:#fff;padding:15px}
 </style>
 </head>
 <body>
-<header>
-<h1>من البحر إليك</h1>
-<p>أسماك بحرية طازجة - دمياط - الرحامنة</p>
-</header>
-<div class="wrap">
-<h2>🍽️ أطباقنا المميزة</h2>
-<div class="box"><h3>🐟 سمك بوري مشوي</h3><p>سمك بوري طازج مشوي على الفحم مع الخلطة الدمياطي.</p></div>
-<div class="box"><h3>🍤 جمبري مقلي</h3><p>جمبري مقرمش مع صوص الثوم والليمون.</p></div>
-<div class="box"><h3>🦑 سبيط مقلي</h3><p>سبيط طازج مقلي مع الأرز الصيادية.</p></div>
-<div class="box"><h3>🐟 صينية سمك بالبطاطس</h3><p>صينية سمك في الفرن مع البطاطس والطماطم.</p></div>
-<div class="info">
-<p>📍 الرحامنة - دمياط | 📞 01000000000</p>
+<header><h1>من البحر إليك</h1><p>سمك طازة من البحر لمائدتك</p></header>
+<div class="menu">
+<div class="card"><h3>سمك مشوي</h3><p>مشوي على الفحم مع سلطة</p><div class="price">250 جنيه</div></div>
+<div class="card"><h3>جمبري مقلي</h3><p>جمبري مقرمش مع صوص خاص</p><div class="price">350 جنيه</div></div>
+<div class="card"><h3>شوربة سي فود</h3><p>جمبري وسبيط وسمك</p><div class="price">180 جنيه</div></div>
+<div class="card"><h3>طاجن سبيط</h3><p>سبيط بالصلصة والخضار</p><div class="price">280 جنيه</div></div>
+<div class="card"><h3>كابوريا</h3><p>كابوريا طازة مسلوقة بالتوابل</p><div class="price">300 جنيه</div></div>
+<div class="card"><h3>فيليه مقلي</h3><p>فيليه مقرمش مع بطاطس</p><div class="price">220 جنيه</div></div>
+<div class="card"><h3>أرز صيادية</h3><p>أرز بالبصل والتوابل</p><div class="price">80 جنيه</div></div>
+</div>
 <a class="btn" href="https://wa.me/201000000000">اطلب على واتساب</a>
-</div>
-</div>
+<p>بدر - القاهرة</p>
+<footer>من البحر إليك © 2026</footer>
 </body>
 </html>
