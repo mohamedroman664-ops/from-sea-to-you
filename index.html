@@ -3,68 +3,81 @@
 <head>
 <meta charset="UTF-8">
 <meta name="viewport" content="width=device-width, initial-scale=1.0">
-<title>من البحر إليك</title>
+<title>Crab - من البحر إليكم</title>
 <style>
-body{font-family:Arial;background:#f8f3e8;margin:0;text-align:center}
-header{background:#0a4d68;color:#fff;padding:30px}
-.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
-.card{background:#fff;border-radius:15px;width:280px;padding:15px}
-.price{color:#d97706;font-weight:bold;font-size:20px}
-.btn{display:inline-block;background:#25D366;color:#fff;padding:15px 25px;border-radius:50px;text-decoration:none;font-size:20px;font-weight:bold;margin:20px}
-.edit-btn{background:#d97706;color:#fff;border:none;padding:10px 20px;border-radius:20px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
-footer{background:#0a4d68;color:#fff;padding:15px}
-#editBox{display:none;background:#fff;margin:20px auto;padding:20px;border-radius:15px;max-width:400px;text-align:right}
-#editBox input{width:100%;padding:10px;margin:5px 0 15px;border:1px solid #ccc;border-radius:10px;font-size:16px}
-#editBox label{font-weight:bold}
-.save-btn{background:#0a4d68;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+*{box-sizing:border-box;margin:0;padding:0}
+body{font-family:'Segoe UI',Tahoma,sans-serif;background:#0a0a0a;color:#fff;line-height:1.7}
+header{background:#000;text-align:center;padding:26px 14px 10px;border-bottom:3px solid #c9a227}
+.logo-crab{font-size:64px}
+.logo-text{font-size:42px;font-weight:900;color:#e8c33c;letter-spacing:2px}
+.logo-sub{color:#fff;font-size:17px;margin-top:2px}
+.phone{color:#ff3b3b;font-weight:900;font-size:26px;direction:ltr;display:block;margin:8px 0}
+nav{display:flex;justify-content:center;gap:10px;padding:14px;background:#111;position:sticky;top:0;z-index:10;flex-wrap:wrap}
+nav button{background:#222;color:#fff;border:1px solid #333;padding:12px 22px;border-radius:50px;font-size:16px;font-weight:800;cursor:pointer}
+nav button.active{background:#e8c33c;color:#000}
+.wrap{max-width:920px;margin:auto;padding:16px}
+.hero{background:linear-gradient(135deg,#0f3d3e,#0a6a6e);border-radius:18px;padding:22px;text-align:center;margin:14px 0}
+.hero h2{font-size:26px}
+.hero p{opacity:.9;margin-top:6px}
+.cat{background:#e8c33c;color:#000;padding:11px 16px;border-radius:12px;margin:24px 0 12px;font-size:19px;font-weight:900}
+.item{background:#1a1a1a;border:1px solid #2a2a2a;border-radius:16px;padding:16px;margin-bottom:12px;display:flex;justify-content:space-between;gap:12px;align-items:center}
+.item b{font-size:18px}
+.item small{color:#bbb;display:block;margin-top:3px}
+.price{color:#e8c33c;font-weight:900;font-size:19px;white-space:nowrap}
+.badge{display:flex;gap:8px;justify-content:center;flex-wrap:wrap;margin:12px 0}
+.badge span{background:#222;border:1px solid #333;padding:8px 14px;border-radius:50px;font-size:14px;font-weight:700}
+.hyper-card{background:#1a1a1a;border-radius:16px;padding:16px;margin-bottom:12px;border:1px solid #2a2a2a}
+.hyper-card h3{color:#e8c33c;font-size:20px}
+.hyper-card p{color:#ccc;margin-top:4px}
+.tag{display:inline-block;background:#0f3d3e;padding:4px 10px;border-radius:50px;font-size:13px;margin-top:8px}
+.order{position:fixed;bottom:16px;left:16px;right:16px;max-width:500px;margin:auto;background:#25D366;color:#fff;text-align:center;padding:16px;border-radius:50px;text-decoration:none;font-weight:900;font-size:18px;box-shadow:0 10px 25px rgba(0,0,0,.4);z-index:20}
+footer{text-align:center;padding:26px 12px 90px;color:#999;font-size:14px}
+.edit-btn{display:block;margin:10px auto;background:#333;color:#fff;border:0;padding:10px 18px;border-radius:50px;cursor:pointer}
+.page{display:none}.page.active{display:block}
 </style>
 </head>
 <body>
-<header><h1>من البحر إليك</h1><p>سمك طازة من البحر لمائدتك</p><button class="edit-btn" onclick="askPassword()">⚙️ تعديل الأسعار</button></header>
 
-<div id="editBox">
-<h3 style="text-align:center">تعديل الأسعار</h3>
-<div id="inputs"></div>
-<button class="save-btn" onclick="savePrices()">حفظ الأسعار</button>
+<header>
+<div class="logo-crab">🦀</div>
+<div class="logo-text">CRAB</div>
+<div class="logo-sub">من البحر إليكم - خبرة من 1990</div>
+<span class="phone">01000634141</span>
+<div style="color:#ccc;font-size:14px">هايبر + مطعم على طراز عالمي</div>
+</header>
+
+<nav>
+<button onclick="showPage('menu',this)" class="active">🍽️ مطعم Crab</button>
+<button onclick="showPage('hyper',this)">🐟 هايبر السمك</button>
+<button onclick="showPage('story',this)">🌊 قصتنا</button>
+</nav>
+
+<div class="wrap">
+
+<!-- صفحة المطعم -->
+<div id="menu" class="page active">
+<div class="hero"><h2>مطعم Crab للأسماك والمأكولات البحرية</h2><p>هتشوف الأوردر بتاعك قصته إيه من أول البحر لغاية الطبق بتاعك</p></div>
+<div class="badge"><span>✅ طازة يومياً</span><span>🔥 على الفحم</span><span>⭐ طراز عالمي</span></div>
+
+<div class="cat">🐟 أسماك طازجة</div>
+<div class="item"><div><b>دنيس مشوي</b><small>بالزيت والليمون</small></div><div class="price">220 ج</div></div>
+<div class="item"><div><b>قاروص مشوي</b><small>على الفحم</small></div><div class="price">240 ج</div></div>
+<div class="item"><div><b>بلطي مشوي</b><small>مع رز صيادية</small></div><div class="price">120 ج</div></div>
+<div class="item"><div><b>بوري مشوي</b><small>خلطة خاصة</small></div><div class="price">160 ج</div></div>
+
+<div class="cat">🍤 جمبري وسي فود</div>
+<div class="item"><div><b>جمبري جامبو مشوي</b><small>بالثوم والزبدة</small></div><div class="price">350 ج</div></div>
+<div class="item"><div><b>جمبري مقلي</b><small>مقرمش مع صوص</small></div><div class="price">280 ج</div></div>
+<div class="item"><div><b>شوربة سي فود</b><small>جمبري وكابوريا وسبيط</small></div><div class="price">140 ج</div></div>
+
+<div class="cat">🦀 كابوريا وطواجن</div>
+<div class="item"><div><b>كابوريا طازة</b><small>مسلوقة بالتوابل</small></div><div class="price">300 ج</div></div>
+<div class="item"><div><b>طاجن سي فود</b><small>بالكريمة والموتزاريلا</small></div><div class="price">200 ج</div></div>
+<div class="item"><div><b>طاجن سبيط</b><small>بالصلصة الحارة</small></div><div class="price">180 ج</div></div>
 </div>
 
-<div class="menu" id="menu"></div>
-<a class="btn" href="https://wa.me/201000634141">اطلب على واتساب</a>
-<footer>من البحر إليك © 2026</footer>
+<!-- صفحة الهايبر -->
+<div id="hyper" class="page">
+<div class="hero"><h2>🐟 هايبر من البحر إليكم</h2><p>هايبر متكامل لجميع أنواع الأسماك والسي فود على أحدث طراز عالمي - بنستورد اللي مش موجود في بلدنا</p></div>
 
-<script>
-let items = [
-{name:"سمك مشوي", desc:"مشوي على الفحم مع سلطة", price:250},
-{name:"جمبري مقلي", desc:"جمبري مقرمش مع صوص خاص", price:350},
-{name:"شوربة سي فود", desc:"جمبري وسبيط وسمك", price:180},
-{name:"طاجن سبيط", desc:"سبيط بالصلصة والخضار", price:280},
-{name:"كابوريا", desc:"كابوريا طازة مسلوقة بالتوابل", price:300},
-{name:"فيليه مقلي", desc:"فيليه مقرمش مع بطاطس", price:220},
-{name:"أرز صيادية", desc:"أرز بالبصل والتوابل", price:80}
-];
-let saved = localStorage.getItem('prices_sea');
-if(saved){ let p = JSON.parse(saved); items.forEach((it,i)=>{ if(p[i]!=null) it.price=p[i]; }); }
-
-function render(){
-document.getElementById('menu').innerHTML = items.map(it=>`<div class="card"><h3>${it.name}</h3><p>${it.desc}</p><div class="price">${it.price} جنيه</div></div>`).join('');
-}
-function askPassword(){
-let pass = prompt("اكتب الرقم السري للتعديل:");
-if(pass==="6666"){
-document.getElementById('editBox').style.display='block';
-document.getElementById('inputs').innerHTML = items.map((it,i)=>`<label>${it.name}</label><input type="number" id="p${i}" value="${it.price}">`).join('');
-window.scrollTo(0,0);
-} else if(pass!==null){ alert("الرقم السري غلط"); }
-}
-function savePrices(){
-let newPrices = items.map((it,i)=> parseInt(document.getElementById('p'+i).value) || it.price);
-localStorage.setItem('prices_sea', JSON.stringify(newPrices));
-items.forEach((it,i)=> it.price=newPrices[i]);
-render();
-document.getElementById('editBox').style.display='none';
-alert("تم حفظ الأسعار بنجاح");
-}
-render();
-</script>
-</body>
-</html>
+<div class="hyper-card"><h3>�
