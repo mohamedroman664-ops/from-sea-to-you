@@ -1,1 +1,70 @@
-يا الله
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>من البحر إليك</title>
+<style>
+body{font-family:Arial;background:#f8f3e8;margin:0;text-align:center}
+header{background:#0a4d68;color:#fff;padding:30px}
+.menu{display:flex;flex-wrap:wrap;justify-content:center;gap:15px;padding:20px}
+.card{background:#fff;border-radius:15px;width:280px;padding:15px}
+.price{color:#d97706;font-weight:bold;font-size:20px}
+.btn{display:inline-block;background:#25D366;color:#fff;padding:15px 25px;border-radius:50px;text-decoration:none;font-size:20px;font-weight:bold;margin:20px}
+.edit-btn{background:#d97706;color:#fff;border:none;padding:10px 20px;border-radius:20px;font-size:16px;font-weight:bold;cursor:pointer;margin-top:10px}
+footer{background:#0a4d68;color:#fff;padding:15px}
+#editBox{display:none;background:#fff;margin:20px auto;padding:20px;border-radius:15px;max-width:400px;text-align:right}
+#editBox input{width:100%;padding:10px;margin:5px 0 15px;border:1px solid #ccc;border-radius:10px;font-size:16px}
+#editBox label{font-weight:bold}
+.save-btn{background:#0a4d68;color:#fff;border:none;padding:12px;width:100%;border-radius:10px;font-size:18px;font-weight:bold;cursor:pointer}
+</style>
+</head>
+<body>
+<header><h1>من البحر إليك</h1><p>سمك طازة من البحر لمائدتك</p><button class="edit-btn" onclick="askPassword()">⚙️ تعديل الأسعار</button></header>
+
+<div id="editBox">
+<h3 style="text-align:center">تعديل الأسعار</h3>
+<div id="inputs"></div>
+<button class="save-btn" onclick="savePrices()">حفظ الأسعار</button>
+</div>
+
+<div class="menu" id="menu"></div>
+<a class="btn" href="https://wa.me/201000634141">اطلب على واتساب</a>
+<footer>من البحر إليك © 2026</footer>
+
+<script>
+let items = [
+{name:"سمك مشوي", desc:"مشوي على الفحم مع سلطة", price:250},
+{name:"جمبري مقلي", desc:"جمبري مقرمش مع صوص خاص", price:350},
+{name:"شوربة سي فود", desc:"جمبري وسبيط وسمك", price:180},
+{name:"طاجن سبيط", desc:"سبيط بالصلصة والخضار", price:280},
+{name:"كابوريا", desc:"كابوريا طازة مسلوقة بالتوابل", price:300},
+{name:"فيليه مقلي", desc:"فيليه مقرمش مع بطاطس", price:220},
+{name:"أرز صيادية", desc:"أرز بالبصل والتوابل", price:80}
+];
+let saved = localStorage.getItem('prices_sea');
+if(saved){ let p = JSON.parse(saved); items.forEach((it,i)=>{ if(p[i]!=null) it.price=p[i]; }); }
+
+function render(){
+document.getElementById('menu').innerHTML = items.map(it=>`<div class="card"><h3>${it.name}</h3><p>${it.desc}</p><div class="price">${it.price} جنيه</div></div>`).join('');
+}
+function askPassword(){
+let pass = prompt("اكتب الرقم السري للتعديل:");
+if(pass==="1234"){
+document.getElementById('editBox').style.display='block';
+document.getElementById('inputs').innerHTML = items.map((it,i)=>`<label>${it.name}</label><input type="number" id="p${i}" value="${it.price}">`).join('');
+window.scrollTo(0,0);
+} else if(pass!==null){ alert("الرقم السري غلط"); }
+}
+function savePrices(){
+let newPrices = items.map((it,i)=> parseInt(document.getElementById('p'+i).value) || it.price);
+localStorage.setItem('prices_sea', JSON.stringify(newPrices));
+items.forEach((it,i)=> it.price=newPrices[i]);
+render();
+document.getElementById('editBox').style.display='none';
+alert("تم حفظ الأسعار بنجاح");
+}
+render();
+</script>
+</body>
+</html>
