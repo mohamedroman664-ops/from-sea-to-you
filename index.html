@@ -70,3 +70,36 @@ footer{text-align:center;padding:26px 12px 90px;color:#999;font-size:14px}
 <div id="hyper" class="page">
 <div class="hero"><h2>🐟 هايبر من البحر إليكم</h2><p>هايبر متكامل لجميع أنواع الأسماك والسي فود على أحدث طراز عالمي - بنستورد اللي مش موجود في بلدنا</p></div>
 <div class="hyper-card"><h3>🐟 قسم الأسماك الطازجة</h3><p>دنيس - قاروص - لوت - بو
+</div>
+<div id="hyper" class="page">
+<div class="hero"><h2>🐟 هايبر من البحر إليكم</h2><p>هايبر متكامل لجميع أنواع الأسماك والسي فود على أحدث طراز عالمي - بنستورد اللي مش موجود في بلدنا</p></div>
+<div class="hyper-card"><h3>🐟 قسم الأسماك الطازجة</h3><p>دنيس - قاروص - لوت - بوري - بلطي - ماكريل - سلمون مستورد</p><span class="tag">طازة كل يوم</span> <span class="tag">مستورد ومحلي</span></div>
+<div class="hyper-card"><h3>🍤 قسم الجمبري والسي فود</h3><p>جمبري جامبو مستورد - جمبري بلدي - كاليماري - سبيط - أخطبوط - جندوفلي</p><span class="tag">مستورد</span> <span class="tag">درجة أولى</span></div>
+<div class="hyper-card"><h3>🦀 قسم الكابوريا والكائنات البحرية</h3><p>كابوريا طازة - كابوريا مستوردة - استاكوزا - بلح البحر</p><span class="tag">نادر في مصر</span></div>
+<div class="hyper-card"><h3>📦 قسم المجمدات والتجهيز</h3><p>فيليه - سمك مجمد مستورد - خلطات جاهزة للشوي والقلي - تنظيف وتقطيع قدامك</p><span class="tag">جهز وانت واقف</span></div>
+<div style="background:#e8c33c;color:#000;padding:16px;border-radius:16px;text-align:center;font-weight:900;margin-top:16px">في الهايبر هتشوف قصة المنتج بالفيديو من البحر لحد ما يوصل لإيدك</div>
+</div>
+<div id="story" class="page">
+<div class="hero"><h2>من البحر إليكم</h2><p>خبرة في مجال الأسماك والمأكولات البحرية من عام 1990 - يعني مش جايين نتعلم الصنعة النهاردة</p></div>
+<p style="background:#1a1a1a;padding:18px;border-radius:16px;line-height:2">طورنا المشروع بحيث يخرج على الشكل الاحترافي، بحيث نستورد منتجاتنا اللي مش موجودة في بلدنا، وكمان هنخلي العميل يشارك معانا رحلة الشراء ويشوف عن طريق فيديو قصة المنتج من البحر لغاية ما توصل للطبق بتاعه.<br><br>هايبر متكامل + مطعم Crab على طراز عالمي.<br><br><b style="color:#e8c33c">إدي العيش لخبازه</b></p>
+</div>
+<button class="edit-btn" onclick="editPrices()">🔒 تعديل الأسعار</button>
+<p style="text-align:center;color:#999">دمياط - كفر سعد | من 11 صباحاً لـ 12 بالليل<br><b style="color:#ff3b3b;font-size:22px">📞 01000634141</b></p>
+</div>
+<a class="order" href="https://wa.me/201000634141?text=أهلا، عايز أطلب من Crab - من البحر إليكم">اطلب على واتساب 🟢 01000634141</a>
+<footer>Crab - من البحر إليكم © 2026</footer>
+<script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function editPrices(){
+let pass=prompt("اكتب الرقم السري لتعديل الأسعار:");
+if(pass==="6666"){alert("تمام");}else{alert("الرقم غلط");}
+}
+</script>
+</body>
+</html>
