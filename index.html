@@ -50,7 +50,7 @@ document.getElementById('menu').innerHTML = items.map(it=>`<div class="card"><h3
 }
 function askPassword(){
 let pass = prompt("اكتب الرقم السري للتعديل:");
-if(pass==="1234"){
+if(pass==="6666"){
 document.getElementById('editBox').style.display='block';
 document.getElementById('inputs').innerHTML = items.map((it,i)=>`<label>${it.name}</label><input type="number" id="p${i}" value="${it.price}">`).join('');
 window.scrollTo(0,0);
