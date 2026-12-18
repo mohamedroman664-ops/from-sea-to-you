@@ -100,6 +100,22 @@ function editPrices(){
 let pass=prompt("اكتب الرقم السري لتعديل الأسعار:");
 if(pass==="6666"){alert("تمام");}else{alert("الرقم غلط");}
 }
-</script>
+<<script>
+function showPage(id,btn){
+let pages = document.querySelectorAll('.page');
+for(let i=0;i<pages.length;i++){ pages[i].style.display='none'; pages[i].classList.remove('active'); }
+let p = document.getElementById(id);
+p.style.display='block';
+p.classList.add('active');
+let btns = document.querySelectorAll('nav button');
+for(let i=0;i<btns.length;i++){ btns[i].classList.remove('active'); }
+btn.classList.add('active');
+window.scrollTo(0,0);
+}
+function editPrices(){
+let pass=prompt("اكتب الرقم السري لتعديل الأسعار:");
+if(pass==="6666"){alert("تمام");}else{alert("الرقم غلط");}
+}
+</script>>
 </body>
 </html>
