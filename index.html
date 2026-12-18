@@ -81,3 +81,18 @@ footer{text-align:center;padding:26px 12px 90px;color:#999;font-size:14px}
 <div class="hero"><h2>🐟 هايبر من البحر إليكم</h2><p>هايبر متكامل لجميع أنواع الأسماك والسي فود على أحدث طراز عالمي - بنستورد اللي مش موجود في بلدنا</p></div>
 
 <div class="hyper-card"><h3>�
+  <script>
+function showPage(id,btn){
+document.querySelectorAll('.page').forEach(p=>p.classList.remove('active'));
+document.getElementById(id).classList.add('active');
+document.querySelectorAll('nav button').forEach(b=>b.classList.remove('active'));
+btn.classList.add('active');
+window.scrollTo({top:0,behavior:'smooth'});
+}
+function editPrices(){
+let pass=prompt("اكتب الرقم السري لتعديل الأسعار:");
+if(pass==="6666"){alert("تمام، كده تقدر تعدل الأسعار من الملف. الرقم صح.");}else{alert("الرقم غلط");}
+}
+</script>
+</body>
+</html>
